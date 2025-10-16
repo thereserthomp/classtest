@@ -1,0 +1,44 @@
+---
+title: "githubintrocode"
+author: "Therese Thompson"
+date: "`r Sys.Date()`"
+output: html_document
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+setup
+```{r}
+source("setup.R")
+```
+
+coding exercises 
+call in data 
+```{r}
+data("knz_bison")
+```
+create a new column that calculates the indivisuals age at the time of observation
+```{r}
+ newknz<- mutate(knz_bison, age= rec_year-animal_yob)
+newknz
+```
+filter based on weight 
+```{r}
+tinybison <- knz_bison %>% filter(animal_weight<800)
+tinybison
+```
+create boxplot of weight dist between male and female, conduct a t test
+```{r}
+cleanbison<- na.omit(knz_bison)
+boxplot(animal_weight~animal_sex,
+        data = cleanbison, 
+        main="Weight of Male and Female Bison",
+        xlab = "Gender",
+        ylab = "Animal weight",
+        col = c("pink", "blue"))
+
+  t.test(animal_weight ~ animal_sex, data = cleanbison, var.equal = TRUE)
+```
+
